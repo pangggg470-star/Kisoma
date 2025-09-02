@@ -1,0 +1,53 @@
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ความปลอดภัย | Construction Suite</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🏗️ Construction Suite</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="projects.html">โครงการ</a>
+      <a href="marketplace.html">ตลาดวัสดุ</a>
+      <a href="labor.html">จัดหาแรงงาน</a>
+      <a href="documents.html">เอกสาร</a>
+      <a href="estimator.html">ประมาณการ</a>
+      <a href="equipment.html">อุปกรณ์</a>
+      <a href="safety.html" class="active">ความปลอดภัย</a>
+      <a href="crm.html">CRM</a>
+    </nav>
+  </header>
+  <main class="container">
+    <h1>แพลตฟอร์มตรวจสอบความปลอดภัย</h1>
+
+    <section class="panel">
+      <h2>สร้างเช็กลิสต์ตรวจหน้างาน</h2>
+      <form id="safetyForm" class="row">
+        <input name="site" placeholder="ชื่อไซต์งาน" required />
+        <label><input type="checkbox" name="ppe" /> PPE ครบถ้วน</label>
+        <label><input type="checkbox" name="scaffold" /> นั่งร้านปลอดภัย</label>
+        <label><input type="checkbox" name="electric" /> เดินสายไฟถูกต้อง</label>
+        <label><input type="checkbox" name="signage" /> ป้ายเตือนเพียงพอ</label>
+        <textarea name="risk" placeholder="บันทึกความเสี่ยง/ข้อสังเกต"></textarea>
+        <button class="btn">บันทึก</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>รายงานล่าสุด</h2>
+      <div class="table-wrap">
+        <table id="safetyTable">
+          <thead><tr><th>ไซต์</th><th>PPE</th><th>นั่งร้าน</th><th>ไฟฟ้า</th><th>ป้ายเตือน</th><th>ความเสี่ยง</th><th>วันที่</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">© 2025 Construction Suite</footer>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/modules/safety.js"></script>
+</body>
+</html>

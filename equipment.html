@@ -1,0 +1,54 @@
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ติดตามอุปกรณ์ | Construction Suite</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🏗️ Construction Suite</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="projects.html">โครงการ</a>
+      <a href="marketplace.html">ตลาดวัสดุ</a>
+      <a href="labor.html">จัดหาแรงงาน</a>
+      <a href="documents.html">เอกสาร</a>
+      <a href="estimator.html">ประมาณการ</a>
+      <a href="equipment.html" class="active">อุปกรณ์</a>
+      <a href="safety.html">ความปลอดภัย</a>
+      <a href="crm.html">CRM</a>
+    </nav>
+  </header>
+  <main class="container">
+    <h1>ระบบติดตามอุปกรณ์และเครื่องจักร</h1>
+    <section class="panel">
+      <h2>เพิ่มอุปกรณ์</h2>
+      <form id="equipForm" class="row">
+        <input name="name" placeholder="เช่น รถขุด CAT" required />
+        <input name="location" placeholder="ตำแหน่ง/ไซต์งาน" />
+        <select name="status">
+          <option value="available">พร้อมใช้</option>
+          <option value="inuse">กำลังใช้งาน</option>
+          <option value="maintenance">ซ่อมบำรุง</option>
+        </select>
+        <input name="nextService" type="date" />
+        <button class="btn">บันทึก</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>รายการอุปกรณ์</h2>
+      <div class="table-wrap">
+        <table id="equipTable">
+          <thead><tr><th>อุปกรณ์</th><th>ตำแหน่ง</th><th>สถานะ</th><th>ซ่อมบำรุงถัดไป</th><th>ดำเนินการ</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">© 2025 Construction Suite</footer>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/modules/equipment.js"></script>
+</body>
+</html>

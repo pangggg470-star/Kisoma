@@ -1,0 +1,51 @@
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ประมาณการต้นทุน | Construction Suite</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🏗️ Construction Suite</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="projects.html">โครงการ</a>
+      <a href="marketplace.html">ตลาดวัสดุ</a>
+      <a href="labor.html">จัดหาแรงงาน</a>
+      <a href="documents.html">เอกสาร</a>
+      <a href="estimator.html" class="active">ประมาณการ</a>
+      <a href="equipment.html">อุปกรณ์</a>
+      <a href="safety.html">ความปลอดภัย</a>
+      <a href="crm.html">CRM</a>
+    </nav>
+  </header>
+  <main class="container">
+    <h1>ระบบประมาณการต้นทุน</h1>
+    <section class="panel">
+      <h2>กรอกข้อมูล</h2>
+      <form id="estimateForm" class="row">
+        <input name="area" type="number" placeholder="ขนาดพื้นที่ (ตร.ม.)" required />
+        <select name="material">
+          <option value="standard">วัสดุมาตรฐาน</option>
+          <option value="premium">วัสดุพรีเมียม</option>
+          <option value="economy">ประหยัด</option>
+        </select>
+        <label><input type="checkbox" name="work_floor" /> งานโครงสร้างพื้น</label>
+        <label><input type="checkbox" name="work_wall" /> งานผนัง</label>
+        <label><input type="checkbox" name="work_elec" /> ระบบไฟฟ้า</label>
+        <label><input type="checkbox" name="work_plumb" /> ระบบประปา</label>
+        <button class="btn">คำนวณ</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>ผลลัพธ์</h2>
+      <div id="estimateResult" class="result"></div>
+    </section>
+  </main>
+  <footer class="footer">© 2025 Construction Suite</footer>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/modules/estimator.js"></script>
+</body>
+</html>

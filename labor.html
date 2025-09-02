@@ -1,0 +1,61 @@
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>จัดหาแรงงาน | Construction Suite</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🏗️ Construction Suite</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="projects.html">โครงการ</a>
+      <a href="marketplace.html">ตลาดวัสดุ</a>
+      <a href="labor.html" class="active">จัดหาแรงงาน</a>
+      <a href="documents.html">เอกสาร</a>
+      <a href="estimator.html">ประมาณการ</a>
+      <a href="equipment.html">อุปกรณ์</a>
+      <a href="safety.html">ความปลอดภัย</a>
+      <a href="crm.html">CRM</a>
+    </nav>
+  </header>
+  <main class="container">
+    <h1>ระบบจัดหาแรงงานและบุคลากร</h1>
+
+    <section class="panel">
+      <h2>โพสต์ตำแหน่งงาน</h2>
+      <form id="jobForm" class="row">
+        <input name="title" placeholder="เช่น ช่างปูกระเบื้อง" required />
+        <input name="location" placeholder="สถานที่ทำงาน" />
+        <input name="pay" type="number" placeholder="ค่าจ้าง/วัน" />
+        <button class="btn">โพสต์</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>สมัครงาน / โปรไฟล์แรงงาน</h2>
+      <form id="workerForm" class="row">
+        <input name="name" placeholder="ชื่อแรงงาน" required />
+        <input name="skill" placeholder="ทักษะหลัก" required />
+        <input name="phone" placeholder="เบอร์ติดต่อ" />
+        <button class="btn">บันทึกโปรไฟล์</button>
+      </form>
+    </section>
+
+    <section class="panel grid2">
+      <div>
+        <h3>ตำแหน่งงาน</h3>
+        <ul id="jobsList" class="list"></ul>
+      </div>
+      <div>
+        <h3>แรงงานที่พร้อมทำงาน</h3>
+        <ul id="workersList" class="list"></ul>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">© 2025 Construction Suite</footer>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/modules/labor.js"></script>
+</body>
+</html>

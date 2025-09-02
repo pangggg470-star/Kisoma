@@ -1,0 +1,50 @@
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คลังเอกสาร | Construction Suite</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🏗️ Construction Suite</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="projects.html">โครงการ</a>
+      <a href="marketplace.html">ตลาดวัสดุ</a>
+      <a href="labor.html">จัดหาแรงงาน</a>
+      <a href="documents.html" class="active">เอกสาร</a>
+      <a href="estimator.html">ประมาณการ</a>
+      <a href="equipment.html">อุปกรณ์</a>
+      <a href="safety.html">ความปลอดภัย</a>
+      <a href="crm.html">CRM</a>
+    </nav>
+  </header>
+  <main class="container">
+    <h1>คลังข้อมูลและเอกสาร</h1>
+    <section class="panel">
+      <h2>อัปโหลด (จำลองเก็บ meta)</h2>
+      <form id="docForm" class="row">
+        <input name="title" placeholder="ชื่อไฟล์/แบบแปลน" required />
+        <input name="category" placeholder="หมวด เช่น แบบแปลน/สัญญา/ใบอนุญาต" />
+        <input type="file" name="file" />
+        <button class="btn">บันทึก</button>
+      </form>
+      <p class="hint">* Demo นี้เก็บเฉพาะ metadata และชื่อไฟล์ (ไม่ได้อัปโหลดจริง)</p>
+    </section>
+
+    <section class="panel">
+      <h2>เอกสารทั้งหมด</h2>
+      <div class="table-wrap">
+        <table id="docsTable">
+          <thead><tr><th>ชื่อ</th><th>หมวด</th><th>ไฟล์</th><th>วันที่</th><th>ดำเนินการ</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">© 2025 Construction Suite</footer>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/modules/documents.js"></script>
+</body>
+</html>

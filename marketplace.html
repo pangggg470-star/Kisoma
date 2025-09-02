@@ -1,0 +1,64 @@
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ตลาดวัสดุ | Construction Suite</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🏗️ Construction Suite</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="projects.html">โครงการ</a>
+      <a href="marketplace.html" class="active">ตลาดวัสดุ</a>
+      <a href="labor.html">จัดหาแรงงาน</a>
+      <a href="documents.html">เอกสาร</a>
+      <a href="estimator.html">ประมาณการ</a>
+      <a href="equipment.html">อุปกรณ์</a>
+      <a href="safety.html">ความปลอดภัย</a>
+      <a href="crm.html">CRM</a>
+    </nav>
+  </header>
+  <main class="container">
+    <h1>ตลาดซื้อ-ขายวัสดุก่อสร้าง (จำลอง)</h1>
+    <section class="panel">
+      <h2>เพิ่มวัสดุ</h2>
+      <form id="materialForm" class="row">
+        <input name="name" placeholder="เช่น ปูนปอร์ตแลนด์" required />
+        <input name="brand" placeholder="ยี่ห้อ" />
+        <input name="price" type="number" step="0.01" placeholder="ราคา" required />
+        <input name="unit" placeholder="หน่วย เช่น ถุง/แผ่น" />
+        <button class="btn">เพิ่ม</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>รายการวัสดุ & เปรียบเทียบราคา</h2>
+      <div class="table-wrap">
+        <table id="materialsTable">
+          <thead>
+            <tr><th>วัสดุ</th><th>ยี่ห้อ</th><th>ราคา</th><th>หน่วย</th><th>ใส่ตะกร้า</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="compare">
+        <button id="btnCompare" class="btn secondary">หาอันถูกที่สุด</button>
+        <span id="compareResult"></span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>ตะกร้าจำลอง</h2>
+      <ul id="cartList" class="list"></ul>
+      <div class="right">
+        <strong>รวม: <span id="cartTotal">0</span> บาท</strong>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">© 2025 Construction Suite</footer>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/modules/marketplace.js"></script>
+</body>
+</html>

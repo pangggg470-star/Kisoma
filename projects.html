@@ -1,0 +1,70 @@
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บริหารโครงการ | Construction Suite</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🏗️ Construction Suite</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="projects.html" class="active">โครงการ</a>
+      <a href="marketplace.html">ตลาดวัสดุ</a>
+      <a href="labor.html">จัดหาแรงงาน</a>
+      <a href="documents.html">เอกสาร</a>
+      <a href="estimator.html">ประมาณการ</a>
+      <a href="equipment.html">อุปกรณ์</a>
+      <a href="safety.html">ความปลอดภัย</a>
+      <a href="crm.html">CRM</a>
+    </nav>
+  </header>
+  <main class="container">
+    <h1>ระบบบริหารจัดการโครงการ</h1>
+    <section class="panel">
+      <h2>สร้างโครงการ</h2>
+      <form id="projectForm" class="row">
+        <input type="text" name="name" placeholder="ชื่อโครงการ" required />
+        <input type="text" name="client" placeholder="ชื่อลูกค้า" />
+        <input type="date" name="start" />
+        <input type="date" name="end" />
+        <button type="submit" class="btn">บันทึก</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>รายการโครงการ</h2>
+      <div class="table-wrap">
+        <table id="projectsTable">
+          <thead>
+            <tr>
+              <th>ชื่อโครงการ</th><th>ลูกค้า</th><th>เริ่ม</th><th>เสร็จ</th><th>งาน</th><th>ดำเนินการ</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>สร้างงาน (Task)</h2>
+      <form id="taskForm" class="row">
+        <select name="projectId" required></select>
+        <input type="text" name="title" placeholder="ชื่องาน เช่น เทคอนกรีต" required />
+        <select name="status">
+          <option value="todo">ยังไม่เริ่ม</option>
+          <option value="doing">กำลังทำ</option>
+          <option value="done">เสร็จแล้ว</option>
+        </select>
+        <input type="file" name="photo" accept="image/*" />
+        <button type="submit" class="btn">เพิ่มงาน</button>
+      </form>
+      <div id="tasksList" class="kanban"></div>
+    </section>
+  </main>
+  <footer class="footer">© 2025 Construction Suite</footer>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/modules/projects.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRM | Construction Suite</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🏗️ Construction Suite</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="projects.html">โครงการ</a>
+      <a href="marketplace.html">ตลาดวัสดุ</a>
+      <a href="labor.html">จัดหาแรงงาน</a>
+      <a href="documents.html">เอกสาร</a>
+      <a href="estimator.html">ประมาณการ</a>
+      <a href="equipment.html">อุปกรณ์</a>
+      <a href="safety.html">ความปลอดภัย</a>
+      <a href="crm.html" class="active">CRM</a>
+    </nav>
+  </header>
+  <main class="container">
+    <h1>ระบบจัดการลูกค้าสัมพันธ์ (CRM)</h1>
+
+    <section class="panel">
+      <h2>ลูกค้า</h2>
+      <form id="clientForm" class="row">
+        <input name="name" placeholder="ชื่อลูกค้า/บริษัท" required />
+        <input name="email" placeholder="อีเมล" />
+        <input name="phone" placeholder="โทรศัพท์" />
+        <button class="btn">เพิ่มลูกค้า</button>
+      </form>
+      <ul id="clientsList" class="list"></ul>
+    </section>
+
+    <section class="panel grid2">
+      <div>
+        <h2>ใบเสนอราคา</h2>
+        <form id="quoteForm" class="row">
+          <input name="client" placeholder="ลูกค้า" required />
+          <input name="desc" placeholder="คำอธิบายงาน" />
+          <input name="amount" type="number" placeholder="จำนวนเงิน" />
+          <button class="btn">สร้าง</button>
+        </form>
+        <ul id="quotesList" class="list"></ul>
+      </div>
+      <div>
+        <h2>ใบแจ้งหนี้</h2>
+        <form id="invoiceForm" class="row">
+          <input name="client" placeholder="ลูกค้า" required />
+          <input name="desc" placeholder="คำอธิบายงาน" />
+          <input name="amount" type="number" placeholder="จำนวนเงิน" />
+          <button class="btn">ออกใบแจ้งหนี้</button>
+        </form>
+        <ul id="invoicesList" class="list"></ul>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">© 2025 Construction Suite</footer>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/modules/crm.js"></script>
+</body>
+</html>
+<script>
+(function(){
+  // ช่วยเก็บ/ดึงข้อมูลใน localStorage
+  const store = {
+    get:(k)=>JSON.parse(localStorage.getItem(k)||'[]'),
+    set:(k,v)=>localStorage.setItem(k,JSON.stringify(v)),
+    push:(k,v)=>{ const arr=store.get(k); arr.push(v); store.set(k,arr); }
+  };
+  const fmt = {
+    dateISO:()=> new Date().toISOString().split('T')[0]
+  };
+
+  const K_CLIENTS='cs_clients', K_QUOTES='cs_quotes', K_INVOICES='cs_invoices';
+  const clientForm = document.getElementById('clientForm');
+  const clientsList = document.getElementById('clientsList');
+  const quoteForm = document.getElementById('quoteForm');
+  const quotesList = document.getElementById('quotesList');
+  const invoiceForm = document.getElementById('invoiceForm');
+  const invoicesList = document.getElementById('invoicesList');
+
+  // --- ฟังก์ชัน render ---
+  function renderClients(){
+    if(!clientsList) return;
+    clientsList.innerHTML = '';
+    store.get(K_CLIENTS).forEach(c=>{
+      const li = document.createElement('li');
+      li.textContent = `${c.name} (${c.email||'-'})`;
+      clientsList.appendChild(li);
+    });
+  }
+  function renderQuotes(){
+    if(!quotesList) return;
+    quotesList.innerHTML = '';
+    store.get(K_QUOTES).forEach(q=>{
+      const li = document.createElement('li');
+      li.textContent = `ใบเสนอราคา: ${q.client} | ${q.amount} บาท | ${q.date} | สถานะ: ${q.status}`;
+      quotesList.appendChild(li);
+    });
+  }
+  function renderInvoices(){
+    if(!invoicesList) return;
+    invoicesList.innerHTML = '';
+    store.get(K_INVOICES).forEach(inv=>{
+      const li = document.createElement('li');
+      li.textContent = `ใบแจ้งหนี้: ${inv.client} | ${inv.amount} บาท | ${inv.date} | ชำระแล้ว: ${inv.paid?'✅':'❌'}`;
+      invoicesList.appendChild(li);
+    });
+  }
+
+  // --- Event form ---
+  clientForm?.addEventListener('submit', e=>{
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(clientForm).entries());
+    store.push(K_CLIENTS, { id: crypto.randomUUID(), ...d });
+    clientForm.reset();
+    renderClients();
+  });
+  quoteForm?.addEventListener('submit', e=>{
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(quoteForm).entries());
+    store.push(K_QUOTES, { id: crypto.randomUUID(), ...d, amount:Number(d.amount||0), date: fmt.dateISO(), status:'เสนอ' });
+    quoteForm.reset();
+    renderQuotes();
+  });
+  invoiceForm?.addEventListener('submit', e=>{
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(invoiceForm).entries());
+    store.push(K_INVOICES, { id: crypto.randomUUID(), ...d, amount:Number(d.amount||0), date: fmt.dateISO(), paid:false });
+    invoiceForm.reset();
+    renderInvoices();
+  });
+
+  // --- เรียก render ตอนโหลด ---
+  renderClients(); renderQuotes(); renderInvoices();
+})();
+</script>
